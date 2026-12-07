@@ -1,0 +1,2 @@
+Model,ROUGE-1,ROUGE-2,ROUGE-L,Avg_Len_Tokens
+Lead-1 Baseline,16.62,1.58,12.25,25.21

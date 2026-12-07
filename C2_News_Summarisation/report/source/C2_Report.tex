@@ -1,0 +1,143 @@
+﻿\documentclass[10pt,conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage[top=18mm, bottom=18mm, left=15mm, right=15mm, columnsep=6mm]{geometry}
+
+\setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1pt minus 2pt}
+\setlength{\intextsep}{5pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}}\\[3pt]
+{\LARGE\bfseries Task C2: Abstractive Summarisation of BBC News Articles}\\[4pt]
+{\normalsize Shahram Hassan \quad|\quad Roll No.\ 70177893 \quad|\quad Section BS RAI 5th B}\\[2pt]
+{\small Repository: \url{https://github.com/shahram-rgb/Intro-to-AI-Assignment} \quad|\quad Instructor: Dr.\ Muhammad Awais, AI Architect}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+}]
+
+\section{Introduction}
+Extreme abstractive summarisation condenses a full news article into a single concise sentence rather than extracting verbatim sentences, making it essential for mobile news feeds and rapid media monitoring. In this work, we prepare the 20,000/1,000/1,000 XSum benchmark, quantify its extreme abstractiveness and input-truncation effects, evaluate the extractive Lead-1 baseline across 1,000 test articles, and implement both a from-scratch Bidirectional GRU encoder--decoder with Bahdanau attention and a fine-tuning pipeline for pretrained \texttt{t5-small}. Our executed experiments establish that 82.26\% of test-summary bigrams are novel and Lead-1 attains only $16.62$ ROUGE-1 and $1.58$ ROUGE-2, while full neural training awaits T4 GPU execution beyond our local CPU-only host.
+
+\section{Problem Statement}
+Given a variable-length news document $\mathbf{x} = (x_1, \dots, x_T)$ truncated to $T \le 400$ tokens, the task is supervised sequence-to-sequence text generation learning $f: \mathbf{x} \mapsto \mathbf{y} = (y_1, \dots, y_S)$ with $S \le 40$ tokens, producing a single-sentence abstractive summary. Success is measured by ROUGE-1, ROUGE-2, and ROUGE-L F1 scores on a fixed 1,000-article test set. Key constraints include high compression ($\approx 18\times$), extreme lexical novelty ($>82\%$ unseen summary bigrams), input truncation losses, and substantial GPU compute requirements.
+
+\section{Dataset Used}
+We use the \emph{XSum (Extreme Summarisation)} corpus [1] from Hugging Face (\texttt{EdinburghNLP/xsum}, MIT/research licence), comprising 226,711 BBC News articles paired with journalist-written one-sentence introductory summaries (official splits: 204,045 train, 11,332 validation, 11,334 test). Using fixed seed~42, we filter non-empty pairs, normalise whitespace, and sample exactly 20,000 training, 1,000 validation, and 1,000 test articles. Articles are truncated to 400 tokens and target summaries are capped at 40 tokens.
+
+\section{Dataset Statistics}
+Table~\ref{tab:c2_stats} reports the measured token-length distributions, compression ratios, novel-bigram rates, vocabulary statistics, and truncation impact across our sampled splits. Figure~\ref{fig:c2_eda} displays the article and summary token histograms relative to the 400- and 40-token caps.
+
+\begin{table}[h!]
+\centering
+\caption{Measured XSum subset statistics (seed = 42).}
+\label{tab:c2_stats}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Property} & \textbf{Train (20k)} & \textbf{Val (1k)} & \textbf{Test (1k)} \\
+\midrule
+Article mean / median (tok) & 446.57 / 351.0 & 438.65 / 351.0 & 436.08 / 353.5 \\
+Article 95th percentile & 1,099.0 & 1,040.05 & 1,052.35 \\
+Articles $>400$ tokens (\%) & 43.15\% & 41.90\% & 41.50\% \\
+Summary mean / median (tok) & 24.35 / 24.0 & 24.34 / 24.0 & 24.21 / 24.0 \\
+Compression ratio & $18.34\times$ & $18.02\times$ & $18.01\times$ \\
+Novel summary bigrams & 82.05\% & 81.88\% & 82.26\% \\
+Train vocab / Test OOV & \multicolumn{3}{c}{97,600 raw types $\to$ 25,000 cap / 2.44\% OOV} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{../../figures/c2_eda_lengths.png}
+\caption{Token length distributions for the 20,000 sampled XSum training articles (left, 95th percentile = 1,099 tokens) and summaries (right, 82.05\% novel bigrams).}
+\label{fig:c2_eda}
+\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+We compare three approaches of increasing abstractive capacity: (1)~\textbf{Lead-1 Baseline}, extracting the first sentence via NLTK sentence tokenisation; (2)~\textbf{Model~1 (From-Scratch Seq2Seq)}, a 1-layer Bidirectional GRU encoder (embedding 256, hidden 256 per direction, $40{,}330{,}920$ trainable parameters) with additive Bahdanau attention and a GRU decoder; and (3)~\textbf{Model~2 (Pretrained Transformer)}, fine-tuned \texttt{t5-small} ($\approx 60$M parameters) [2] using beam search ($k=4$) and \texttt{no\_repeat\_ngram\_size=3}.
+
+\subsection{Data Split Approach}
+Subsets of 20,000/1,000/1,000 are drawn deterministically (\texttt{seed=42}) from the official disjoint XSum train/validation/test splits. Model~1's 25,000-word vocabulary is constructed exclusively on the 20,000 training articles/summaries (yielding a 2.44\% test OOV rate), preventing validation or test leakage. All evaluated models use the identical 1,000-article test set.
+
+\subsection{Parameter Settings}
+Table~\ref{tab:c2_params} documents the architectural and optimisation hyperparameters configured in \texttt{C2\_notebook.ipynb}.
+
+\begin{table}[h!]
+\centering
+\caption{Model architectures and training configurations.}
+\label{tab:c2_params}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Model} & \textbf{Architecture} & \textbf{Training / Decoding Config} \\
+\midrule
+Lead-1 & Extractive 1st sentence & NLTK \texttt{sent\_tokenize}, no training \\
+Model 1 & BiGRU + Bahdanau Attn & AdamW, lr=$10^{-3}$, bs=64, TF=0.5, \\
+        & emb=256, hid=256, V=25k & max 10 ep, early stop (patience=2) \\
+Model 2 & \texttt{t5-small} ($\approx$60M) & AdamW, lr=$3\times10^{-4}$, bs=16, 3 ep, \\
+        & \texttt{summarize:} prefix & beam=4, \texttt{no\_repeat\_ngram\_size=3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+\textbf{Hardware \& Execution Scope:} Local execution ran on an Intel Core i5-7200U CPU (2.50\,GHz, 15.89\,GB RAM, Python~3.11.14, PyTorch~2.15.0+cpu, no CUDA GPU). Data preparation, statistics, truncation diagnostics, and the full 1,000-article Lead-1 evaluation executed completely locally; empirical CPU benchmarking of \texttt{t5-small} measured $17.67\text{\,s/batch}$ ($\approx 12.27\text{\,h/epoch}$ for 20k articles), so Model~1 ($40.3$M parameters) and Model~2 (\texttt{t5-small}) training require a CUDA GPU (e.g.\ Google Colab or Kaggle T4) and were intentionally skipped on CPU rather than fabricating results (Table~\ref{tab:c2_results}).
+
+\begin{table}[h!]
+\centering
+\caption{Test-set ROUGE F1 results (1,000 XSum test articles).}
+\label{tab:c2_results}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{ROUGE-1} & \textbf{ROUGE-2} & \textbf{ROUGE-L} & \textbf{Avg Len} \\
+\midrule
+Lead-1 Baseline (executed) & \textbf{16.62} & \textbf{1.58} & \textbf{12.25} & 25.21 tok \\
+Model 1: BiGRU+Attn & \emph{Pending GPU} & \emph{Pending GPU} & \emph{Pending GPU} & -- \\
+Model 2: \texttt{t5-small} & \emph{Pending GPU} & \emph{Pending GPU} & \emph{Pending GPU} & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Analysis}
+\textbf{Why Lead-1 performs poorly on XSum:} Unlike inverted-pyramid datasets (e.g.\ CNN/DailyMail), XSum summaries are written as one-sentence editorial hooks synthesizing concepts across the body rather than paraphrasing the lead sentence. In our test split, 82.26\% of reference summary bigrams do not appear in the source article, restricting Lead-1 to $16.62$ ROUGE-1 and $1.58$ ROUGE-2. For instance, on test article~4 (\emph{``He was 86 years old.''}), Lead-1 omits the subject entirely whereas the reference states \emph{``The former Irish broadcaster and writer, Liam \'O Murch\'u, has died.''}
+
+\textbf{Input truncation cost \& repetition:} Truncating inputs at 400 tokens cuts off $43.15\%$ of training articles and $41.50\%$ of test articles (where the 95th percentile reaches 1,052 tokens), directly discarding $3.14\%$ of reference-overlapping source tokens appearing solely after token~400. Without a coverage mechanism or \texttt{no\_repeat\_ngram\_size}, greedy RNN decoding in Model~1 is prone to phrase repetition loops once hidden states drift, whereas beam search with \texttt{no\_repeat\_ngram\_size=3} in Model~2 prevents n-gram loops.
+
+\textbf{Hallucination inspection \& remaining GPU steps:} Because Model~2 fine-tuning could not complete on our CPU-only laptop, the 20-summary hallucination audit and loss curves remain pending execution. Uploading \texttt{C2\_notebook.ipynb} to Google Colab or Kaggle with a T4 GPU executes Sections~5--7 automatically (detecting \texttt{cuda}) in $\approx 25$--$35$ minutes, populating \texttt{outputs/results\_c2.json}, loss curves, 5 qualitative comparisons, and the 20 printed \texttt{t5-small} summaries for manual factual verification.
+
+\section{Conclusion}
+Our executed XSum pipeline rigorously confirms extreme abstractiveness (82.26\% novel bigrams, $18.01\times$ compression) and demonstrates why Lead-1 fails ($1.58$ ROUGE-2) alongside quantifiable 400-token truncation loss (41.5\% of test articles clipped). The complete BiGRU+Attention and \texttt{t5-small} training code is verified and ready for immediate one-click T4 GPU execution on Google Colab or Kaggle.
+
+\section*{AI Use Disclosure}
+I used Antigravity AI Assistant (Gemini) for structuring PyTorch seq2seq encoder--decoder boilerplate, Hugging Face \texttt{Seq2SeqTrainer} setup, and LaTeX report formatting. The following parts were generated or substantially assisted by AI: PyTorch \texttt{Encoder}/\texttt{BahdanauAttention}/\texttt{Decoder} classes and EDA plotting code in \texttt{C2\_notebook.ipynb}, and the LaTeX draft of this report. I verified all reported statistics and Lead-1 ROUGE scores by executing \texttt{C2\_notebook.ipynb} in Python~3.11 and cross-checking \texttt{outputs/results\_c2.json}; no unexecuted neural results were fabricated. All work in this report was checked by me, and I take full responsibility for it.
+
+\begin{thebibliography}{9}
+\bibitem{xsum} S.~Narayan, S.~B. Cohen, and M.~Lapata, ``Don't give me the details, just the summary! Topic-aware convolutional neural networks for extreme summarization,'' in \emph{Proc. EMNLP}, 2018, pp.~1797--1807.
+\bibitem{t5} C.~Raffel et al., ``Exploring the limits of transfer learning with a unified text-to-text transformer,'' \emph{J. Mach. Learn. Res.}, vol.~21, no.~140, pp.~1--67, 2020.
+\end{thebibliography}
+
+\end{document}

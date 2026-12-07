@@ -1,0 +1,4 @@
+split,n,art_mean,art_median,art_p95,art_gt_400_pct,sum_mean,sum_median,compression_ratio,novel_bigram_pct,ref_tokens_lost_by_400_trunc_pct
+Train (20k),20000,446.57,351.0,1099.0,43.15,24.35,24.0,18.34,82.05,3.75
+Val (1k),1000,438.65,351.0,1040.05,41.9,24.34,24.0,18.02,81.88,3.6
+Test (1k),1000,436.08,353.5,1052.35,41.5,24.21,24.0,18.01,82.26,3.14

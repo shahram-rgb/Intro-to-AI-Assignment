@@ -1,0 +1,99 @@
+{
+  "hardware": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+    "python": "3.11.14",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "gpu_name": "None (CPU only)",
+    "run_neural_training": false
+  },
+  "dataset_stats": [
+    {
+      "split": "Train (20k)",
+      "n": 20000,
+      "art_mean": 446.57,
+      "art_median": 351.0,
+      "art_p95": 1099.0,
+      "art_gt_400_pct": 43.15,
+      "sum_mean": 24.35,
+      "sum_median": 24.0,
+      "compression_ratio": 18.34,
+      "novel_bigram_pct": 82.05,
+      "ref_tokens_lost_by_400_trunc_pct": 3.75
+    },
+    {
+      "split": "Val (1k)",
+      "n": 1000,
+      "art_mean": 438.65,
+      "art_median": 351.0,
+      "art_p95": 1040.05,
+      "art_gt_400_pct": 41.9,
+      "sum_mean": 24.34,
+      "sum_median": 24.0,
+      "compression_ratio": 18.02,
+      "novel_bigram_pct": 81.88,
+      "ref_tokens_lost_by_400_trunc_pct": 3.6
+    },
+    {
+      "split": "Test (1k)",
+      "n": 1000,
+      "art_mean": 436.08,
+      "art_median": 353.5,
+      "art_p95": 1052.35,
+      "art_gt_400_pct": 41.5,
+      "sum_mean": 24.21,
+      "sum_median": 24.0,
+      "compression_ratio": 18.01,
+      "novel_bigram_pct": 82.26,
+      "ref_tokens_lost_by_400_trunc_pct": 3.14
+    }
+  ],
+  "vocab": {
+    "full_train_types": 97600,
+    "model1_capped_vocab": 25000,
+    "test_oov_rate_pct": 2.44,
+    "model1_trainable_params": 40330920
+  },
+  "lead1_metrics": {
+    "ROUGE-1": 16.62,
+    "ROUGE-2": 1.58,
+    "ROUGE-L": 12.25,
+    "Avg_Len_Tokens": 25.21
+  },
+  "model1_metrics": null,
+  "model1_history": {
+    "train_loss": [],
+    "val_loss": []
+  },
+  "model1_train_time_s": null,
+  "model2_metrics": null,
+  "model2_train_time_s": null,
+  "examples_lead1": [
+    {
+      "article_excerpt": "Sarah Johnson was one of 21 women heading to Liverpool when their minibus was hit by a lorry on the M62. Her friend Bethany Jones, 18, was killed while Ms Johnson and several others were badly hurt. Minibus driver James ",
+      "reference": "A woman who was seriously hurt in a fatal hen party motorway crash is now helping other major trauma victims rebuild their lives.",
+      "lead1": "Sarah Johnson was one of 21 women heading to Liverpool when their minibus was hit by a lorry on the M62."
+    },
+    {
+      "article_excerpt": "A total of 1,400 tickets have sold out for the opening weekend at Bramall Hall in Stockport, Greater Manchester after renovation work began in 2014. Stained glass windows and ceilings have been restored, while the public",
+      "reference": "A Tudor manor house has reopened following a \u00a32.2m makeover.",
+      "lead1": "A total of 1,400 tickets have sold out for the opening weekend at Bramall Hall in Stockport, Greater Manchester after renovation work began in 2014."
+    },
+    {
+      "article_excerpt": "Two-year-old Lane Thomas Graves had been playing in the sand near the resort's Seven Seas Lagoon when he was dragged underwater by the creature. His parents and older sister had been visiting the Grand Floridian resort i",
+      "reference": "Walt Disney World has unveiled a lighthouse memorial for a young boy who was killed by an alligator while on holiday at the Florida theme park.",
+      "lead1": "Two-year-old Lane Thomas Graves had been playing in the sand near the resort's Seven Seas Lagoon when he was dragged underwater by the creature."
+    },
+    {
+      "article_excerpt": "He was 86 years old. He is best remembered for his broadcasts in both Irish and English. He was born in Cork and is the former head of Irish language programmes, controller of programmes and deputy director general at Ir",
+      "reference": "The former Irish broadcaster and writer, Liam \u00d3 Murch\u00fa, has died.",
+      "lead1": "He was 86 years old."
+    },
+    {
+      "article_excerpt": "Financial stocks led the way, as the momentum in Washington for an overhaul of bank regulations held up in advance of a preliminary vote on Thursday. The Dow Jones climbed 37.46 points or 0.18% to 21,173.69. The wider S&",
+      "reference": "Shares on Wall Street closed higher on Wednesday, recovering ground after a fall on Tuesday.",
+      "lead1": "Financial stocks led the way, as the momentum in Washington for an overhaul of bank regulations held up in advance of a preliminary vote on Thursday."
+    }
+  ]
+}
