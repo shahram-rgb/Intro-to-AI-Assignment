@@ -1,0 +1,4 @@
+Bucket,N,M1_Greedy_BLEU,M1_Beam4_BLEU,M2_Marian_BLEU
+1-7 words,641,1.59,0.74,28.69
+8-15 words,525,2.8,2.92,24.55
+16+ words,834,2.11,2.52,25.42

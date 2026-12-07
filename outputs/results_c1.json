@@ -1,0 +1,176 @@
+{
+  "hardware": {
+    "device": "cpu",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.11.14"
+  },
+  "cleaning": [
+    {
+      "Step": "0. Raw training pairs",
+      "Remaining": 753913,
+      "Removed": 0
+    },
+    {
+      "Step": "1. Remove empty pairs",
+      "Remaining": 753913,
+      "Removed": 0
+    },
+    {
+      "Step": "2. Remove duplicate pairs",
+      "Remaining": 724408,
+      "Removed": 29505
+    },
+    {
+      "Step": "3. Require Urdu Unicode script",
+      "Remaining": 722898,
+      "Removed": 1510
+    },
+    {
+      "Step": "4. Max 30 whitespace tokens",
+      "Remaining": 434249,
+      "Removed": 288649
+    },
+    {
+      "Step": "5. Token length ratio <= 3.0",
+      "Remaining": 431215,
+      "Removed": 3034
+    }
+  ],
+  "stats": {
+    "train_subset": 55000,
+    "val_size": 2000,
+    "test_size": 2000,
+    "en_mean_len": 13.88,
+    "en_median_len": 13.0,
+    "ur_mean_len": 16.07,
+    "ur_median_len": 15.0,
+    "en_word_vocab": 33077,
+    "ur_word_vocab": 20377,
+    "en_word_test_oov_pct": 5.87,
+    "ur_word_test_oov_pct": 4.66,
+    "bpe_vocab": 8000,
+    "bpe_en_test_unk_pct": 0.391,
+    "bpe_ur_test_unk_pct": 1.322
+  },
+  "model1": {
+    "params": 8613376,
+    "train_time_s": 5706.64,
+    "history": {
+      "train_loss": [
+        5.2912,
+        4.1855,
+        3.7225
+      ],
+      "val_loss": [
+        6.1382,
+        6.2186,
+        6.1661
+      ]
+    }
+  },
+  "eval_results": [
+    {
+      "Model": "Model 1: BiGRU+Attn (Greedy)",
+      "sacreBLEU": 2.29,
+      "chrF": 14.16,
+      "Eval Time (s)": 26.4
+    },
+    {
+      "Model": "Model 1: BiGRU+Attn (Beam k=4)",
+      "sacreBLEU": 2.85,
+      "chrF": 15.07,
+      "Eval Time (s)": 578.5
+    },
+    {
+      "Model": "Model 2: MarianMT (opus-mt-en-ur)",
+      "sacreBLEU": 26.05,
+      "chrF": 43.79,
+      "Eval Time (s)": 2664.2
+    }
+  ],
+  "length_buckets": [
+    {
+      "Bucket": "1-7 words",
+      "N": 641,
+      "M1_Greedy_BLEU": 1.59,
+      "M1_Beam4_BLEU": 0.74,
+      "M2_Marian_BLEU": 28.69
+    },
+    {
+      "Bucket": "8-15 words",
+      "N": 525,
+      "M1_Greedy_BLEU": 2.8,
+      "M1_Beam4_BLEU": 2.92,
+      "M2_Marian_BLEU": 24.55
+    },
+    {
+      "Bucket": "16+ words",
+      "N": 834,
+      "M1_Greedy_BLEU": 2.11,
+      "M1_Beam4_BLEU": 2.52,
+      "M2_Marian_BLEU": 25.42
+    }
+  ],
+  "examples": [
+    {
+      "source": "My 50 hours of community service meant cleaning a city I didn't care about.",
+      "reference": "کے بارے میں میں پرواہ نہیں ایک شہر کی صفائی کا مطلب کمیونٹی کی خدمت میری 50 گھنٹے",
+      "model1_beam4": " ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇ .",
+      "model2_marian": "کمیونٹی سروس کے 50 گھنٹے کا مطلب تھا کہ میں نے اس شہر کی صفائی نہیں کی تھی."
+    },
+    {
+      "source": "UM, HE'S MY MOM'S BOYFRIEND.",
+      "reference": "UM، وہ میری ماں اور پریمی کے.",
+      "model1_beam4": " ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇ .",
+      "model2_marian": "Sangmin، وہ میری ماں کے دوست ہے."
+    },
+    {
+      "source": "Family lives in Kuwait. We've been listening in on their calls.",
+      "reference": "فون کال سننے سے پتہ چلا کہ اس کا خاندان کویت میں ہے",
+      "model1_beam4": " ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇ ",
+      "model2_marian": "ہم نے ان کے فون پر سن رہے ہیں."
+    },
+    {
+      "source": "WHEN THE SKY is split asunder,",
+      "reference": "جب آسمان شگافتہ ہوجائے گا",
+      "model1_beam4": " ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇ ",
+      "model2_marian": "جب آسمان پھٹ جائے گا"
+    },
+    {
+      "source": "His heart did not lie of what he saw.",
+      "reference": "(اُن کے) دل نے اُس کے خلاف نہیں جانا جو (اُن کی) آنکھوں نے دیکھا،",
+      "model1_beam4": "اس نے اس کی بہن میں سے اس سے نہ کیا تھا کہ وہ اس کی جو کچھ نہیں کرتے تھے",
+      "model2_marian": "دل نے جھوٹ نہیں کہا جسے (پیغمبر نے) دیکھا"
+    },
+    {
+      "source": "Blogger Mehreen Kasana wrote on her blog:",
+      "reference": "بلاگر مہرین کسانہ نے اپنے بلاگ پر لکھا:",
+      "model1_beam4": " ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇ ",
+      "model2_marian": "وزیرِاعظم الوہ نے اپنے بلاگ پر لکھا:"
+    },
+    {
+      "source": "I'm really, really scared, dad!",
+      "reference": "میں واقعی ہوں، واقعی ڈر، والد صاحب!",
+      "model1_beam4": " ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇ .",
+      "model2_marian": "میں واقعی ہوں، واقعی ڈر، والد صاحب!"
+    },
+    {
+      "source": "-what kid... when they shot me, I'd forgotten my amulet.",
+      "reference": "جب مجھے گولی لگی تھی ، میں تعویذ گھر بھول گیا تھا",
+      "model1_beam4": "یہاں تک کہ جب ان کے پاس میں ہوں تو مجھے میں ہوں ہوں ہوں",
+      "model2_marian": "جب انہوں نے مجھے گولی مار دی تو میں نے اپنے ساتھی کو بھول گیا تھا."
+    },
+    {
+      "source": "WHAT YOU AND YOUR DAD HAVE.",
+      "reference": "مجھے احترام تم جاننا چاہتے ہو.",
+      "model1_beam4": " ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇ .",
+      "model2_marian": "تم اور تمہارے والد نے کیا ہے."
+    },
+    {
+      "source": "Unless by Our benevolence, to reap advantage for a time.",
+      "reference": "لیکن ہم اپنی طرف سے رحمت کرتے ہیں اور ایک مدت تک کے لئے انہیں فائدے دے رہے ہیں",
+      "model1_beam4": "ہماری ہماری ہماری آیات کی طرف کی طرف کی طرف کی طرف سے ہے،",
+      "model2_marian": "مگر یہ کہ خود ہماری رحمت شامل حال ہوجائے اور ہم ایک مدّت تک آرام کرنے دیں"
+    }
+  ]
+}
