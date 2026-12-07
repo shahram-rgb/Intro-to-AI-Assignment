@@ -1,0 +1,5 @@
+Model,Full F1 (30 feat),Pruned F1 (20 feat),Full ROC-AUC,Pruned ROC-AUC,Full Recall,Pruned Recall
+Logistic Regression,0.988,0.9756,0.9977,0.9957,0.9762,0.9524
+SVM (RBF),0.963,0.9639,0.9947,0.9964,0.9286,0.9524
+Random Forest,0.963,0.9512,0.995,0.9947,0.9286,0.9286
+MLP Classifier,0.9762,0.8916,0.998,0.9712,0.9762,0.881

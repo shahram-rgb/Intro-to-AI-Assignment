@@ -1,0 +1,314 @@
+{
+  "dataset": {
+    "n_samples": 569,
+    "n_features": 30,
+    "n_malignant": 212,
+    "n_benign": 357,
+    "pct_malignant": 37.26,
+    "missing_values": 0,
+    "train_size": 455,
+    "test_size": 114,
+    "high_corr_pairs_ge_0_90": 21,
+    "top_corr_pairs": [
+      {
+        "Feature 1": "mean radius",
+        "Feature 2": "mean perimeter",
+        "Pearson r": 0.9979
+      },
+      {
+        "Feature 1": "worst radius",
+        "Feature 2": "worst perimeter",
+        "Pearson r": 0.9937
+      },
+      {
+        "Feature 1": "mean radius",
+        "Feature 2": "mean area",
+        "Pearson r": 0.9874
+      },
+      {
+        "Feature 1": "mean perimeter",
+        "Feature 2": "mean area",
+        "Pearson r": 0.9865
+      },
+      {
+        "Feature 1": "worst radius",
+        "Feature 2": "worst area",
+        "Pearson r": 0.984
+      }
+    ]
+  },
+  "tuning": [
+    {
+      "Model": "Logistic Regression",
+      "Best Parameters": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "penalty": "l2"
+      },
+      "Tuning Time (s)": 10.3
+    },
+    {
+      "Model": "SVM (RBF)",
+      "Best Parameters": {
+        "C": 5.0,
+        "class_weight": null,
+        "gamma": "scale"
+      },
+      "Tuning Time (s)": 6.2
+    },
+    {
+      "Model": "Random Forest",
+      "Best Parameters": {
+        "class_weight": null,
+        "max_depth": 5,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      },
+      "Tuning Time (s)": 52.3
+    },
+    {
+      "Model": "MLP Classifier",
+      "Best Parameters": {
+        "alpha": 0.0001,
+        "hidden_layer_sizes": [
+          32
+        ]
+      },
+      "Tuning Time (s)": 3.78
+    }
+  ],
+  "cv_results": [
+    {
+      "Model": "Logistic Regression",
+      "CV F1 Mean": 0.9674,
+      "CV F1 Std": 0.0109,
+      "CV Recall Mean": 0.9588,
+      "CV Recall Std": 0.0144,
+      "CV ROC-AUC Mean": 0.9949,
+      "CV ROC-AUC Std": 0.0056
+    },
+    {
+      "Model": "SVM (RBF)",
+      "CV F1 Mean": 0.9731,
+      "CV F1 Std": 0.0117,
+      "CV Recall Mean": 0.9647,
+      "CV Recall Std": 0.0288,
+      "CV ROC-AUC Mean": 0.995,
+      "CV ROC-AUC Std": 0.0045
+    },
+    {
+      "Model": "Random Forest",
+      "CV F1 Mean": 0.9553,
+      "CV F1 Std": 0.0284,
+      "CV Recall Mean": 0.9471,
+      "CV Recall Std": 0.039,
+      "CV ROC-AUC Mean": 0.9882,
+      "CV ROC-AUC Std": 0.0078
+    },
+    {
+      "Model": "MLP Classifier",
+      "CV F1 Mean": 0.8765,
+      "CV F1 Std": 0.0439,
+      "CV Recall Mean": 0.9588,
+      "CV Recall Std": 0.0235,
+      "CV ROC-AUC Mean": 0.9736,
+      "CV ROC-AUC Std": 0.0153
+    }
+  ],
+  "test_results": [
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9912,
+      "Precision (Mal)": 1.0,
+      "Recall (Mal)": 0.9762,
+      "F1 (Mal)": 0.988,
+      "ROC-AUC": 0.9977,
+      "CV F1 (mean\u00b1std)": "0.9674 \u00b1 0.0109",
+      "CV ROC-AUC (mean\u00b1std)": "0.9949 \u00b1 0.0056",
+      "FN": 1,
+      "FP": 0
+    },
+    {
+      "Model": "SVM (RBF)",
+      "Accuracy": 0.9737,
+      "Precision (Mal)": 1.0,
+      "Recall (Mal)": 0.9286,
+      "F1 (Mal)": 0.963,
+      "ROC-AUC": 0.9947,
+      "CV F1 (mean\u00b1std)": "0.9731 \u00b1 0.0117",
+      "CV ROC-AUC (mean\u00b1std)": "0.9950 \u00b1 0.0045",
+      "FN": 3,
+      "FP": 0
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.9737,
+      "Precision (Mal)": 1.0,
+      "Recall (Mal)": 0.9286,
+      "F1 (Mal)": 0.963,
+      "ROC-AUC": 0.995,
+      "CV F1 (mean\u00b1std)": "0.9553 \u00b1 0.0284",
+      "CV ROC-AUC (mean\u00b1std)": "0.9882 \u00b1 0.0078",
+      "FN": 3,
+      "FP": 0
+    },
+    {
+      "Model": "MLP Classifier",
+      "Accuracy": 0.9825,
+      "Precision (Mal)": 0.9762,
+      "Recall (Mal)": 0.9762,
+      "F1 (Mal)": 0.9762,
+      "ROC-AUC": 0.998,
+      "CV F1 (mean\u00b1std)": "0.8765 \u00b1 0.0439",
+      "CV ROC-AUC (mean\u00b1std)": "0.9736 \u00b1 0.0153",
+      "FN": 1,
+      "FP": 1
+    }
+  ],
+  "best_model": "Logistic Regression",
+  "threshold_study": {
+    "best_model": "Logistic Regression",
+    "original_threshold": 0.5,
+    "t_cv_recall_ge_095": 0.53,
+    "selected_lowered_threshold_ge_099": 0.215,
+    "cv_recall_at_0.50": 0.9588,
+    "cv_precision_at_0.50": 0.976,
+    "cv_recall_at_selected": 0.9941,
+    "cv_precision_at_selected": 0.8284,
+    "test_recall_before": 0.9762,
+    "test_precision_before": 1.0,
+    "test_f1_before": 0.988,
+    "test_fp_before": 0,
+    "test_fn_before": 1,
+    "test_recall_at_t95": 0.9524,
+    "test_precision_at_t95": 1.0,
+    "test_recall_after": 1.0,
+    "test_precision_after": 0.8571,
+    "test_f1_after": 0.9231,
+    "test_fp_after": 7,
+    "test_fn_after": 0,
+    "delta_fp": 7,
+    "delta_fn": -1
+  },
+  "top_features_lr": [
+    {
+      "feature": "worst texture",
+      "coef": 0.6235
+    },
+    {
+      "feature": "worst radius",
+      "coef": 0.5081
+    },
+    {
+      "feature": "radius error",
+      "coef": 0.4863
+    },
+    {
+      "feature": "worst area",
+      "coef": 0.4641
+    },
+    {
+      "feature": "worst perimeter",
+      "coef": 0.4617
+    },
+    {
+      "feature": "worst symmetry",
+      "coef": 0.4521
+    },
+    {
+      "feature": "mean concave points",
+      "coef": 0.448
+    },
+    {
+      "feature": "worst concave points",
+      "coef": 0.443
+    }
+  ],
+  "top_features_rf": [
+    {
+      "feature": "worst area",
+      "importance": 0.1529
+    },
+    {
+      "feature": "worst concave points",
+      "importance": 0.1345
+    },
+    {
+      "feature": "worst radius",
+      "importance": 0.1004
+    },
+    {
+      "feature": "worst perimeter",
+      "importance": 0.0876
+    },
+    {
+      "feature": "mean concave points",
+      "importance": 0.0837
+    },
+    {
+      "feature": "mean perimeter",
+      "importance": 0.0775
+    },
+    {
+      "feature": "mean radius",
+      "importance": 0.0594
+    },
+    {
+      "feature": "mean concavity",
+      "importance": 0.0516
+    }
+  ],
+  "collinearity_ablation": {
+    "dropped_features": [
+      "mean perimeter",
+      "mean area",
+      "mean concave points",
+      "perimeter error",
+      "area error",
+      "worst radius",
+      "worst texture",
+      "worst perimeter",
+      "worst area",
+      "worst concave points"
+    ],
+    "remaining_count": 20,
+    "comparison": [
+      {
+        "Model": "Logistic Regression",
+        "Full F1 (30 feat)": 0.988,
+        "Pruned F1 (20 feat)": 0.9756,
+        "Full ROC-AUC": 0.9977,
+        "Pruned ROC-AUC": 0.9957,
+        "Full Recall": 0.9762,
+        "Pruned Recall": 0.9524
+      },
+      {
+        "Model": "SVM (RBF)",
+        "Full F1 (30 feat)": 0.963,
+        "Pruned F1 (20 feat)": 0.9639,
+        "Full ROC-AUC": 0.9947,
+        "Pruned ROC-AUC": 0.9964,
+        "Full Recall": 0.9286,
+        "Pruned Recall": 0.9524
+      },
+      {
+        "Model": "Random Forest",
+        "Full F1 (30 feat)": 0.963,
+        "Pruned F1 (20 feat)": 0.9512,
+        "Full ROC-AUC": 0.995,
+        "Pruned ROC-AUC": 0.9947,
+        "Full Recall": 0.9286,
+        "Pruned Recall": 0.9286
+      },
+      {
+        "Model": "MLP Classifier",
+        "Full F1 (30 feat)": 0.9762,
+        "Pruned F1 (20 feat)": 0.8916,
+        "Full ROC-AUC": 0.998,
+        "Pruned ROC-AUC": 0.9712,
+        "Full Recall": 0.9762,
+        "Pruned Recall": 0.881
+      }
+    ]
+  }
+}
