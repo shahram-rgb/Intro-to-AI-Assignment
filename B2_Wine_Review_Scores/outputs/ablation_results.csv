@@ -1,0 +1,11 @@
+Modality,Model,Best Params,MAE,RMSE,R2,Time (s)
+Baseline,Mean Baseline,-,2.5378,3.0959,-0.0,0.01
+Metadata only,Ridge,{'alpha': 2.0},1.5982,2.0182,0.575,1.73
+Metadata only,SGDRegressor,{'alpha': 1e-05},1.633,2.0837,0.547,22.49
+Metadata only,LightGBM,"{'lr': 0.1, 'num_leaves': 63}",1.4843,1.8944,0.6256,5.55
+Text only,Ridge,{'alpha': 1.0},1.3116,1.6677,0.7098,6.34
+Text only,SGDRegressor,{'alpha': 0.001},1.9436,2.4524,0.3725,41.45
+Text only,LightGBM,"{'lr': 0.1, 'num_leaves': 63}",1.3354,1.7041,0.697,533.91
+Combined,Ridge,{'alpha': 2.0},1.1495,1.4652,0.776,24.76
+Combined,SGDRegressor,{'alpha': 1e-05},1.2759,1.647,0.717,34.36
+Combined,LightGBM,"{'lr': 0.1, 'num_leaves': 63}",1.1262,1.4481,0.7812,518.35

@@ -1,0 +1,250 @@
+{
+  "dataset": {
+    "n_raw": 129971,
+    "n_exact_removed": 9983,
+    "n_desc_removed": 33,
+    "n_total_removed": 10016,
+    "n_clean": 119955,
+    "train_size": 95964,
+    "val_size": 11995,
+    "test_size": 11996,
+    "points_mean": 88.442,
+    "points_std": 3.093,
+    "missing_price_pct": 6.99,
+    "corr_points_log_price": 0.6177,
+    "corr_points_desc_len": 0.5218,
+    "leaked_test_rows_without_dedup": 1808,
+    "leaked_test_pct_without_dedup": 13.91
+  },
+  "results": [
+    {
+      "Modality": "Baseline",
+      "Model": "Mean Baseline",
+      "Best Params": "-",
+      "MAE": 2.5378,
+      "RMSE": 3.0959,
+      "R2": -0.0,
+      "Time (s)": 0.01
+    },
+    {
+      "Modality": "Metadata only",
+      "Model": "Ridge",
+      "Best Params": "{'alpha': 2.0}",
+      "MAE": 1.5982,
+      "RMSE": 2.0182,
+      "R2": 0.575,
+      "Time (s)": 1.73
+    },
+    {
+      "Modality": "Metadata only",
+      "Model": "SGDRegressor",
+      "Best Params": "{'alpha': 1e-05}",
+      "MAE": 1.633,
+      "RMSE": 2.0837,
+      "R2": 0.547,
+      "Time (s)": 22.49
+    },
+    {
+      "Modality": "Metadata only",
+      "Model": "LightGBM",
+      "Best Params": "{'lr': 0.1, 'num_leaves': 63}",
+      "MAE": 1.4843,
+      "RMSE": 1.8944,
+      "R2": 0.6256,
+      "Time (s)": 5.55
+    },
+    {
+      "Modality": "Text only",
+      "Model": "Ridge",
+      "Best Params": "{'alpha': 1.0}",
+      "MAE": 1.3116,
+      "RMSE": 1.6677,
+      "R2": 0.7098,
+      "Time (s)": 6.34
+    },
+    {
+      "Modality": "Text only",
+      "Model": "SGDRegressor",
+      "Best Params": "{'alpha': 0.001}",
+      "MAE": 1.9436,
+      "RMSE": 2.4524,
+      "R2": 0.3725,
+      "Time (s)": 41.45
+    },
+    {
+      "Modality": "Text only",
+      "Model": "LightGBM",
+      "Best Params": "{'lr': 0.1, 'num_leaves': 63}",
+      "MAE": 1.3354,
+      "RMSE": 1.7041,
+      "R2": 0.697,
+      "Time (s)": 533.91
+    },
+    {
+      "Modality": "Combined",
+      "Model": "Ridge",
+      "Best Params": "{'alpha': 2.0}",
+      "MAE": 1.1495,
+      "RMSE": 1.4652,
+      "R2": 0.776,
+      "Time (s)": 24.76
+    },
+    {
+      "Modality": "Combined",
+      "Model": "SGDRegressor",
+      "Best Params": "{'alpha': 1e-05}",
+      "MAE": 1.2759,
+      "RMSE": 1.647,
+      "R2": 0.717,
+      "Time (s)": 34.36
+    },
+    {
+      "Modality": "Combined",
+      "Model": "LightGBM",
+      "Best Params": "{'lr': 0.1, 'num_leaves': 63}",
+      "MAE": 1.1262,
+      "RMSE": 1.4481,
+      "R2": 0.7812,
+      "Time (s)": 518.35
+    }
+  ],
+  "best_model": "LightGBM",
+  "band_stats": [
+    {
+      "band": "80-84",
+      "n": 1193,
+      "mean_true": 83.136,
+      "mean_pred": 84.358,
+      "mean_bias": -1.223,
+      "MAE": 1.43,
+      "RMSE": 1.803
+    },
+    {
+      "band": "85-89",
+      "n": 6242,
+      "mean_true": 87.106,
+      "mean_pred": 87.381,
+      "mean_bias": -0.275,
+      "MAE": 1.01,
+      "RMSE": 1.293
+    },
+    {
+      "band": "90-94",
+      "n": 4325,
+      "mean_true": 91.42,
+      "mean_pred": 90.75,
+      "mean_bias": 0.671,
+      "MAE": 1.165,
+      "RMSE": 1.487
+    },
+    {
+      "band": "95-100",
+      "n": 236,
+      "mean_true": 95.657,
+      "mean_pred": 93.798,
+      "mean_bias": 1.859,
+      "MAE": 1.945,
+      "RMSE": 2.332
+    }
+  ],
+  "top_pos_words": [
+    {
+      "word": "gorgeous",
+      "coef": 6.5248
+    },
+    {
+      "word": "beautiful",
+      "coef": 6.4335
+    },
+    {
+      "word": "superb",
+      "coef": 6.1901
+    },
+    {
+      "word": "delicious",
+      "coef": 5.824
+    },
+    {
+      "word": "complex",
+      "coef": 5.7845
+    },
+    {
+      "word": "94",
+      "coef": 5.2136
+    },
+    {
+      "word": "years",
+      "coef": 5.0617
+    },
+    {
+      "word": "rich",
+      "coef": 4.8888
+    },
+    {
+      "word": "impressive",
+      "coef": 4.7845
+    },
+    {
+      "word": "96",
+      "coef": 4.6533
+    },
+    {
+      "word": "92",
+      "coef": 4.6149
+    },
+    {
+      "word": "barrel sample",
+      "coef": 4.5598
+    }
+  ],
+  "top_neg_words": [
+    {
+      "word": "lacks",
+      "coef": -6.1117
+    },
+    {
+      "word": "odd",
+      "coef": -5.0247
+    },
+    {
+      "word": "strange",
+      "coef": -4.9358
+    },
+    {
+      "word": "sour",
+      "coef": -4.837
+    },
+    {
+      "word": "thin",
+      "coef": -4.7496
+    },
+    {
+      "word": "volatile",
+      "coef": -4.5989
+    },
+    {
+      "word": "bitter",
+      "coef": -4.5803
+    },
+    {
+      "word": "vegetal",
+      "coef": -4.5721
+    },
+    {
+      "word": "simple",
+      "coef": -4.386
+    },
+    {
+      "word": "weird",
+      "coef": -4.1554
+    },
+    {
+      "word": "watery",
+      "coef": -4.1353
+    },
+    {
+      "word": "disjointed",
+      "coef": -4.1334
+    }
+  ]
+}
