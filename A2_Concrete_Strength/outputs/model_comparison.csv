@@ -1,0 +1,11 @@
+Feature Set,Model,Best Params,CV RMSE Mean,CV RMSE Std,CV RMSE (mean±std),Test MAE,Test RMSE,Test R2,Time (s)
+Raw (8),Linear Regression,{'default': True},10.6271,0.4772,10.627 ± 0.477,7.7456,9.7965,0.6276,0.14
+Raw (8),Poly + Ridge,"{'poly__degree': 3, 'reg__alpha': 0.1}",6.2424,0.5078,6.242 ± 0.508,4.9287,6.6185,0.83,1.13
+Raw (8),Random Forest,"{'reg__max_depth': None, 'reg__min_samples_split': 2, 'reg__n_estimators': 300}",5.2833,0.4039,5.283 ± 0.404,3.7873,5.5447,0.8807,73.24
+Raw (8),Gradient Boosting,"{'reg__learning_rate': 0.1, 'reg__max_depth': 4, 'reg__n_estimators': 300}",4.8269,0.5304,4.827 ± 0.530,2.91,4.4353,0.9237,28.11
+Raw (8),MLPRegressor,"{'reg__alpha': 0.001, 'reg__hidden_layer_sizes': (128, 64)}",5.6829,0.8442,5.683 ± 0.844,4.4358,6.079,0.8566,148.16
+Engineered (10),Linear Regression,{'default': True},7.0596,0.5275,7.060 ± 0.527,5.2949,6.5623,0.8329,0.08
+Engineered (10),Poly + Ridge,"{'poly__degree': 3, 'reg__alpha': 0.1}",5.0726,0.4883,5.073 ± 0.488,4.1881,5.9222,0.8639,1.48
+Engineered (10),Random Forest,"{'reg__max_depth': None, 'reg__min_samples_split': 2, 'reg__n_estimators': 300}",5.2856,0.2987,5.286 ± 0.299,3.7127,5.4106,0.8864,95.37
+Engineered (10),Gradient Boosting,"{'reg__learning_rate': 0.1, 'reg__max_depth': 4, 'reg__n_estimators': 300}",4.7761,0.3809,4.776 ± 0.381,2.8181,4.2508,0.9299,38.54
+Engineered (10),MLPRegressor,"{'reg__alpha': 0.001, 'reg__hidden_layer_sizes': (128, 64)}",5.0801,0.4692,5.080 ± 0.469,3.8167,5.2525,0.8929,154.84
