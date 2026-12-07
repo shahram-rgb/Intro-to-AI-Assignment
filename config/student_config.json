@@ -1,0 +1,42 @@
+{
+  "university": "The University of Lahore",
+  "department": "Department of Intelligent Systems",
+  "course_code": "AI-101",
+  "course_name": "Introduction to Artificial Intelligence",
+  "semester": "Fall 2026",
+  "instructor": "Dr. Muhammad Awais",
+  "student": {
+    "name": "Shahram Hassan",
+    "roll_number": "70177893",
+    "section": "BS RAI 5th B",
+    "github_username": "shahram-rgb",
+    "repository_name": "Intro-to-AI-Assignment",
+    "repository_url": "https://github.com/shahram-rgb/Intro-to-AI-Assignment"
+  },
+  "graded_tasks": {
+    "pool_a": {
+      "id": "A1",
+      "title": "Breast Cancer Diagnosis from Cell-Nucleus Measurements",
+      "folder": "A1_Breast_Cancer_Diagnosis"
+    },
+    "pool_b": {
+      "id": "B3",
+      "title": "Predicting Star Ratings of E-Commerce Clothing Reviews",
+      "folder": "B3_Clothing_Review_Ratings"
+    },
+    "pool_c": {
+      "id": "C1",
+      "title": "English-to-Urdu Neural Machine Translation",
+      "folder": "C1_English_Urdu_Translation"
+    }
+  },
+  "bonus_tasks": [
+    "A2",
+    "A3",
+    "B1",
+    "B2",
+    "C2",
+    "C3"
+  ],
+  "random_seed": 42
+}
