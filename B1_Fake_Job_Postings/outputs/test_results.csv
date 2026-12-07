@@ -1,0 +1,6 @@
+Model,Threshold,Precision,Recall,F1 (Fraud),PR-AUC,ROC-AUC
+LinearSVC (balanced),-0.1291,0.8273,0.8846,0.855,0.9443,0.9914
+LogReg (balanced),0.7347,0.8908,0.8154,0.8514,0.9426,0.9923
+LogReg (oversampled),0.4184,0.8444,0.8769,0.8604,0.9409,0.992
+LightGBM (balanced),0.2344,0.9304,0.8231,0.8735,0.9282,0.9914
+Random Forest (balanced),0.29,0.8636,0.7308,0.7917,0.8804,0.9877

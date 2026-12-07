@@ -1,0 +1,343 @@
+{
+  "dataset": {
+    "n_samples": 17880,
+    "n_fraud": 866,
+    "n_real": 17014,
+    "fraud_pct": 4.84,
+    "trivial_all_real_acc": 95.16,
+    "train_size": 12516,
+    "val_size": 2682,
+    "test_size": 2682,
+    "missing_pct_top5": {
+      "salary_range": 83.96,
+      "department": 64.58,
+      "required_education": 45.33,
+      "benefits": 40.34,
+      "required_experience": 39.43
+    },
+    "fraud_by_logo": [
+      {
+        "has_company_logo": 0,
+        "count": 3660,
+        "fraud_rate": 0.1592896174863388,
+        "fraud_pct": 15.93
+      },
+      {
+        "has_company_logo": 1,
+        "count": 14220,
+        "fraud_rate": 0.01990154711673699,
+        "fraud_pct": 1.99
+      }
+    ],
+    "fraud_by_employment": [
+      {
+        "employment_type": "Part-time",
+        "count": 797,
+        "fraud_rate": 0.09284818067754078,
+        "fraud_pct": 9.28
+      },
+      {
+        "employment_type": "Missing",
+        "count": 3471,
+        "fraud_rate": 0.06943244021895707,
+        "fraud_pct": 6.94
+      },
+      {
+        "employment_type": "Other",
+        "count": 227,
+        "fraud_rate": 0.06607929515418502,
+        "fraud_pct": 6.61
+      },
+      {
+        "employment_type": "Full-time",
+        "count": 11620,
+        "fraud_rate": 0.04216867469879518,
+        "fraud_pct": 4.22
+      },
+      {
+        "employment_type": "Contract",
+        "count": 1524,
+        "fraud_rate": 0.028871391076115485,
+        "fraud_pct": 2.89
+      },
+      {
+        "employment_type": "Temporary",
+        "count": 241,
+        "fraud_rate": 0.008298755186721992,
+        "fraud_pct": 0.83
+      }
+    ]
+  },
+  "val_results": [
+    {
+      "Model": "LinearSVC (balanced)",
+      "Best Params": "{'C': 2.0}",
+      "Threshold": -0.1291,
+      "Precision": 0.9091,
+      "Recall": 0.9231,
+      "F1 (Fraud)": 0.916,
+      "PR-AUC": 0.9677,
+      "ROC-AUC": 0.9966,
+      "Time (s)": 48.74
+    },
+    {
+      "Model": "LightGBM (balanced)",
+      "Best Params": "{'lr': 0.1, 'num_leaves': 31}",
+      "Threshold": 0.2344,
+      "Precision": 0.9746,
+      "Recall": 0.8846,
+      "F1 (Fraud)": 0.9274,
+      "PR-AUC": 0.963,
+      "ROC-AUC": 0.9952,
+      "Time (s)": 826.86
+    },
+    {
+      "Model": "LogReg (balanced)",
+      "Best Params": "{'C': 10.0}",
+      "Threshold": 0.7347,
+      "Precision": 0.9431,
+      "Recall": 0.8923,
+      "F1 (Fraud)": 0.917,
+      "PR-AUC": 0.9618,
+      "ROC-AUC": 0.9968,
+      "Time (s)": 27.24
+    },
+    {
+      "Model": "LogReg (oversampled)",
+      "Best Params": "{'C': 10.0}",
+      "Threshold": 0.4184,
+      "Precision": 0.8881,
+      "Recall": 0.9154,
+      "F1 (Fraud)": 0.9015,
+      "PR-AUC": 0.9605,
+      "ROC-AUC": 0.9968,
+      "Time (s)": 25.58
+    },
+    {
+      "Model": "Random Forest (balanced)",
+      "Best Params": "{'n_estimators': 200, 'max_depth': None}",
+      "Threshold": 0.29,
+      "Precision": 0.9439,
+      "Recall": 0.7769,
+      "F1 (Fraud)": 0.8523,
+      "PR-AUC": 0.9185,
+      "ROC-AUC": 0.9931,
+      "Time (s)": 46.06
+    }
+  ],
+  "test_results": [
+    {
+      "Model": "LinearSVC (balanced)",
+      "Threshold": -0.1291,
+      "Precision": 0.8273,
+      "Recall": 0.8846,
+      "F1 (Fraud)": 0.855,
+      "PR-AUC": 0.9443,
+      "ROC-AUC": 0.9914
+    },
+    {
+      "Model": "LogReg (balanced)",
+      "Threshold": 0.7347,
+      "Precision": 0.8908,
+      "Recall": 0.8154,
+      "F1 (Fraud)": 0.8514,
+      "PR-AUC": 0.9426,
+      "ROC-AUC": 0.9923
+    },
+    {
+      "Model": "LogReg (oversampled)",
+      "Threshold": 0.4184,
+      "Precision": 0.8444,
+      "Recall": 0.8769,
+      "F1 (Fraud)": 0.8604,
+      "PR-AUC": 0.9409,
+      "ROC-AUC": 0.992
+    },
+    {
+      "Model": "LightGBM (balanced)",
+      "Threshold": 0.2344,
+      "Precision": 0.9304,
+      "Recall": 0.8231,
+      "F1 (Fraud)": 0.8735,
+      "PR-AUC": 0.9282,
+      "ROC-AUC": 0.9914
+    },
+    {
+      "Model": "Random Forest (balanced)",
+      "Threshold": 0.29,
+      "Precision": 0.8636,
+      "Recall": 0.7308,
+      "F1 (Fraud)": 0.7917,
+      "PR-AUC": 0.8804,
+      "ROC-AUC": 0.9877
+    }
+  ],
+  "ablation": [
+    {
+      "Modality": "Structured only",
+      "Model": "LinearSVC (balanced)",
+      "Features": 117,
+      "Threshold": 0.5355,
+      "Precision": 0.4098,
+      "Recall": 0.6462,
+      "F1 (Fraud)": 0.5015,
+      "PR-AUC": 0.4226,
+      "ROC-AUC": 0.9213
+    },
+    {
+      "Modality": "Text only",
+      "Model": "LinearSVC (balanced)",
+      "Features": 20000,
+      "Threshold": -0.1696,
+      "Precision": 0.8284,
+      "Recall": 0.8538,
+      "F1 (Fraud)": 0.8409,
+      "PR-AUC": 0.9181,
+      "ROC-AUC": 0.9834
+    },
+    {
+      "Modality": "Combined (Struct + Text)",
+      "Model": "LinearSVC (balanced)",
+      "Features": 20117,
+      "Threshold": -0.1291,
+      "Precision": 0.8273,
+      "Recall": 0.8846,
+      "F1 (Fraud)": 0.855,
+      "PR-AUC": 0.9443,
+      "ROC-AUC": 0.9914
+    }
+  ],
+  "best_model": "LinearSVC (balanced)",
+  "top_fraud_features": [
+    {
+      "feature": "txt__accion",
+      "coef": 5.1538
+    },
+    {
+      "feature": "txt__link",
+      "coef": 5.0696
+    },
+    {
+      "feature": "txt__aptitude staffing",
+      "coef": 4.4266
+    },
+    {
+      "feature": "txt__money",
+      "coef": 4.4033
+    },
+    {
+      "feature": "txt__bottom line",
+      "coef": 3.9668
+    },
+    {
+      "feature": "txt__hotel",
+      "coef": 3.8376
+    },
+    {
+      "feature": "txt__earn",
+      "coef": 3.7398
+    },
+    {
+      "feature": "txt__bottom",
+      "coef": 3.7289
+    },
+    {
+      "feature": "txt__high school",
+      "coef": 3.6455
+    },
+    {
+      "feature": "txt__aptitude",
+      "coef": 3.6332
+    },
+    {
+      "feature": "txt__rn",
+      "coef": 3.4195
+    },
+    {
+      "feature": "txt__leveraging your",
+      "coef": 3.3619
+    }
+  ],
+  "top_real_features": [
+    {
+      "feature": "cat__function_Health Care Provider",
+      "coef": -3.6652
+    },
+    {
+      "feature": "txt__on",
+      "coef": -3.366
+    },
+    {
+      "feature": "cat__industry_Internet",
+      "coef": -3.2992
+    },
+    {
+      "feature": "txt__client",
+      "coef": -3.2592
+    },
+    {
+      "feature": "cat__country_GR",
+      "coef": -3.0373
+    },
+    {
+      "feature": "num__text_word_count",
+      "coef": -3.0269
+    },
+    {
+      "feature": "txt__an",
+      "coef": -2.9133
+    },
+    {
+      "feature": "txt__50",
+      "coef": -2.7839
+    },
+    {
+      "feature": "txt__prepare",
+      "coef": -2.6385
+    },
+    {
+      "feature": "txt__procedures",
+      "coef": -2.6313
+    }
+  ],
+  "false_positives_count": 24,
+  "false_negatives_count": 15,
+  "fp_examples": [
+    {
+      "title": "Order Entry Ninja Full-time and Part-time",
+      "has_logo": 0,
+      "miss_company_profile": 1,
+      "employment_type": "Full-time",
+      "word_count": 662,
+      "score": 0.5748,
+      "snippet": "       Normal  0          false  false  false    EN-US  X-NONE  X-NONE                                                                                          "
+    },
+    {
+      "title": "Accounting Clerk $15/hr",
+      "has_logo": 0,
+      "miss_company_profile": 1,
+      "employment_type": "Full-time",
+      "word_count": 289,
+      "score": 0.5557,
+      "snippet": "The Accounting Clerk will work in a team environment providing general clerical, accounting and office support. Primary duties will include but are not limited "
+    },
+    {
+      "title": "Front Desk",
+      "has_logo": 1,
+      "miss_company_profile": 0,
+      "employment_type": "Full-time",
+      "word_count": 313,
+      "score": 0.4355,
+      "snippet": "We are currently in search for a quality individual to fill a\u00a0Front Desk Receptionist #URL_93505f78ba24ae285a4e5d60a2da296ea87d92f2e19f47671f197a8f4dca4e00# wil"
+    },
+    {
+      "title": "Brand & Logo Design Contest!!!",
+      "has_logo": 1,
+      "miss_company_profile": 0,
+      "employment_type": "Other",
+      "word_count": 200,
+      "score": 0.3883,
+      "snippet": "Calling all\u00a0hungry,\u00a0young\u00a0&amp; fresh\u00a0designers!!!! We want you for a\u00a0brand &amp; logo design contest. Local startup business is looking for\u00a0identity designs.\u00a0W"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Modality,Model,Features,Threshold,Precision,Recall,F1 (Fraud),PR-AUC,ROC-AUC
+Structured only,LinearSVC (balanced),117,0.5355,0.4098,0.6462,0.5015,0.4226,0.9213
+Text only,LinearSVC (balanced),20000,-0.1696,0.8284,0.8538,0.8409,0.9181,0.9834
+Combined (Struct + Text),LinearSVC (balanced),20117,-0.1291,0.8273,0.8846,0.855,0.9443,0.9914
