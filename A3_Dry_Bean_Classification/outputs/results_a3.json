@@ -1,0 +1,263 @@
+{
+  "dataset": {
+    "n_samples": 13611,
+    "n_features": 16,
+    "n_classes": 7,
+    "class_counts": {
+      "DERMASON": 3546,
+      "SIRA": 2636,
+      "SEKER": 2027,
+      "HOROZ": 1928,
+      "CALI": 1630,
+      "BARBUNYA": 1322,
+      "BOMBAY": 522
+    },
+    "missing_values": 0,
+    "duplicate_rows": 68,
+    "top5_anova_features": [
+      "Area",
+      "ConvexArea",
+      "EquivDiameter",
+      "Perimeter",
+      "MinorAxisLength"
+    ],
+    "high_corr_pairs_ge_0_90": 21,
+    "train_size": 9527,
+    "val_size": 2042,
+    "test_size": 2042,
+    "pca_2d_explained_var_pct": [
+      55.47,
+      26.43
+    ]
+  },
+  "val_results": [
+    {
+      "Model": "SVM RBF (cw=balanced)",
+      "Best Params": "{'C': 30.0, 'gamma': 0.05, 'class_weight': 'balanced'}",
+      "Accuracy": 0.9305,
+      "Macro-F1": 0.9431,
+      "Weighted-F1": 0.9304,
+      "Tune Time (s)": 13.88
+    },
+    {
+      "Model": "SVM RBF (cw=None)",
+      "Best Params": "{'C': 30.0, 'gamma': 0.05, 'class_weight': 'None'}",
+      "Accuracy": 0.9295,
+      "Macro-F1": 0.9422,
+      "Weighted-F1": 0.9294,
+      "Tune Time (s)": 14.1
+    },
+    {
+      "Model": "MLP Classifier",
+      "Best Params": "{'hidden': (64, 32), 'alpha': 0.0001}",
+      "Accuracy": 0.927,
+      "Macro-F1": 0.9405,
+      "Weighted-F1": 0.9269,
+      "Tune Time (s)": 11.32
+    },
+    {
+      "Model": "LogReg (cw=None)",
+      "Best Params": "{'C': 50.0, 'class_weight': 'None'}",
+      "Accuracy": 0.927,
+      "Macro-F1": 0.9397,
+      "Weighted-F1": 0.9272,
+      "Tune Time (s)": 2.36
+    },
+    {
+      "Model": "LogReg (cw=balanced)",
+      "Best Params": "{'C': 50.0, 'class_weight': 'balanced'}",
+      "Accuracy": 0.9221,
+      "Macro-F1": 0.9352,
+      "Weighted-F1": 0.9223,
+      "Tune Time (s)": 2.1
+    },
+    {
+      "Model": "Random Forest (cw=balanced)",
+      "Best Params": "{'n_estimators': 300, 'max_depth': 16, 'class_weight': 'balanced'}",
+      "Accuracy": 0.9207,
+      "Macro-F1": 0.9343,
+      "Weighted-F1": 0.9206,
+      "Tune Time (s)": 71.32
+    },
+    {
+      "Model": "Random Forest (cw=None)",
+      "Best Params": "{'n_estimators': 150, 'max_depth': None, 'class_weight': 'None'}",
+      "Accuracy": 0.9207,
+      "Macro-F1": 0.934,
+      "Weighted-F1": 0.9206,
+      "Tune Time (s)": 67.37
+    }
+  ],
+  "test_results": [
+    {
+      "Model": "SVM RBF (cw=None)",
+      "Accuracy": 0.9265,
+      "Macro-F1": 0.9368,
+      "Weighted-F1": 0.9265
+    },
+    {
+      "Model": "SVM RBF (cw=balanced)",
+      "Accuracy": 0.9216,
+      "Macro-F1": 0.9337,
+      "Weighted-F1": 0.9218
+    },
+    {
+      "Model": "MLP Classifier",
+      "Accuracy": 0.9207,
+      "Macro-F1": 0.9319,
+      "Weighted-F1": 0.9206
+    },
+    {
+      "Model": "LogReg (cw=None)",
+      "Accuracy": 0.9192,
+      "Macro-F1": 0.9311,
+      "Weighted-F1": 0.9195
+    },
+    {
+      "Model": "Random Forest (cw=None)",
+      "Accuracy": 0.9192,
+      "Macro-F1": 0.9307,
+      "Weighted-F1": 0.9191
+    },
+    {
+      "Model": "Random Forest (cw=balanced)",
+      "Accuracy": 0.9172,
+      "Macro-F1": 0.9292,
+      "Weighted-F1": 0.9173
+    },
+    {
+      "Model": "LogReg (cw=balanced)",
+      "Accuracy": 0.9128,
+      "Macro-F1": 0.9276,
+      "Weighted-F1": 0.9132
+    }
+  ],
+  "best_model_selected_by_val": "SVM RBF (cw=balanced)",
+  "per_class_test": [
+    {
+      "Class": "BARBUNYA",
+      "Precision": 0.9275,
+      "Recall": 0.8995,
+      "F1": 0.9133,
+      "Support": 199.0
+    },
+    {
+      "Class": "BOMBAY",
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "Support": 78.0
+    },
+    {
+      "Class": "CALI",
+      "Precision": 0.9271,
+      "Recall": 0.9347,
+      "F1": 0.9309,
+      "Support": 245.0
+    },
+    {
+      "Class": "DERMASON",
+      "Precision": 0.9364,
+      "Recall": 0.8853,
+      "F1": 0.9101,
+      "Support": 532.0
+    },
+    {
+      "Class": "HOROZ",
+      "Precision": 0.9558,
+      "Recall": 0.9723,
+      "F1": 0.964,
+      "Support": 289.0
+    },
+    {
+      "Class": "SEKER",
+      "Precision": 0.9444,
+      "Recall": 0.9507,
+      "F1": 0.9475,
+      "Support": 304.0
+    },
+    {
+      "Class": "SIRA",
+      "Precision": 0.8432,
+      "Recall": 0.8987,
+      "F1": 0.8701,
+      "Support": 395.0
+    }
+  ],
+  "pca_experiment": [
+    {
+      "k": 2,
+      "Cum_Var_Pct": 81.89,
+      "Accuracy": 0.8746,
+      "Macro-F1": 0.8757,
+      "Weighted-F1": 0.8742,
+      "Pct_of_Best_MacroF1": 93.79
+    },
+    {
+      "k": 4,
+      "Cum_Var_Pct": 95.09,
+      "Accuracy": 0.8937,
+      "Macro-F1": 0.9003,
+      "Weighted-F1": 0.8937,
+      "Pct_of_Best_MacroF1": 96.42
+    },
+    {
+      "k": 8,
+      "Cum_Var_Pct": 99.93,
+      "Accuracy": 0.9216,
+      "Macro-F1": 0.9337,
+      "Weighted-F1": 0.9218,
+      "Pct_of_Best_MacroF1": 100.0
+    },
+    {
+      "k": 16,
+      "Cum_Var_Pct": 100.0,
+      "Accuracy": 0.9216,
+      "Macro-F1": 0.9337,
+      "Weighted-F1": 0.9218,
+      "Pct_of_Best_MacroF1": 100.0
+    }
+  ],
+  "top_confusions": [
+    {
+      "True": "DERMASON",
+      "Predicted": "SIRA",
+      "Count": 54
+    },
+    {
+      "True": "SIRA",
+      "Predicted": "DERMASON",
+      "Count": 25
+    },
+    {
+      "True": "BARBUNYA",
+      "Predicted": "CALI",
+      "Count": 13
+    },
+    {
+      "True": "CALI",
+      "Predicted": "BARBUNYA",
+      "Count": 9
+    },
+    {
+      "True": "SIRA",
+      "Predicted": "HOROZ",
+      "Count": 8
+    },
+    {
+      "True": "SEKER",
+      "Predicted": "SIRA",
+      "Count": 7
+    },
+    {
+      "True": "DERMASON",
+      "Predicted": "SEKER",
+      "Count": 7
+    },
+    {
+      "True": "CALI",
+      "Predicted": "HOROZ",
+      "Count": 5
+    }
+  ]
+}
