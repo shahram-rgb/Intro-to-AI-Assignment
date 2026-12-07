@@ -1,0 +1,59 @@
+# Virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.cache/
+
+# Raw datasets & large binary files (>50 MB GitHub limit)
+*/data/*
+!*/data/README.md
+*.csv
+!*/outputs/*.csv
+*.tsv
+*.xlsx
+*.xls
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.parquet
+*.arrow
+
+# Model weights, feature caches, and checkpoints
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.ckpt
+*.safetensors
+*.bin
+*.pkl
+*.joblib
+*.npy
+*.npz
+*.model
+*/checkpoints/*
+!*/checkpoints/.gitkeep
+
+# LaTeX build artifacts (keep .tex and final report PDFs)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
