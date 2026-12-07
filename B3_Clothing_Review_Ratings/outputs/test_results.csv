@@ -1,0 +1,7 @@
+Model,Best Params,Accuracy,Macro-F1,Weighted-F1,Ordinal MAE,Rec_1,Rec_2,Rec_3,Rec_4,Rec_5
+LogReg (unweighted),{'C': 5.0},0.6512,0.4515,0.633,0.4339,0.2358,0.2328,0.3821,0.3921,0.8921
+LogReg (balanced),{'C': 2.0},0.6406,0.492,0.6487,0.4404,0.4472,0.3491,0.4458,0.4817,0.7953
+LinearSVM (unweighted),{'C': 2.0},0.6332,0.4297,0.6162,0.4686,0.2439,0.2284,0.3514,0.3664,0.8767
+LinearSVM (balanced),{'C': 0.1},0.6571,0.4855,0.647,0.4292,0.4715,0.3362,0.434,0.346,0.8809
+LightGBM (unweighted),"{'n_estimators': 200, 'learning_rate': 0.1, 'num_leaves': 31}",0.6444,0.4346,0.62,0.4536,0.2033,0.2155,0.3656,0.3528,0.9032
+LightGBM (balanced),"{'n_estimators': 200, 'learning_rate': 0.1, 'num_leaves': 31}",0.627,0.4663,0.6279,0.4501,0.3252,0.2629,0.4175,0.441,0.8118

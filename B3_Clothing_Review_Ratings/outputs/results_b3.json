@@ -1,0 +1,313 @@
+{
+  "dataset": {
+    "n_raw": 23486,
+    "n_dropped_empty": 845,
+    "n_clean": 22641,
+    "train_size": 15848,
+    "val_size": 3396,
+    "test_size": 3397,
+    "vocab_size": 20000,
+    "rating_counts": {
+      "1": 821,
+      "2": 1549,
+      "3": 2823,
+      "4": 4908,
+      "5": 12540
+    },
+    "rating_pct": {
+      "1": 3.63,
+      "2": 6.84,
+      "3": 12.47,
+      "4": 21.68,
+      "5": 55.39
+    },
+    "mean_word_count": 63.1,
+    "median_word_count": 62.0,
+    "age_mean": 43.28,
+    "age_std": 12.33,
+    "missing_raw": {
+      "Title": 3810,
+      "Review Text": 845,
+      "Division Name": 14,
+      "Department Name": 14,
+      "Class Name": 14
+    }
+  },
+  "val_results": [
+    {
+      "Model": "LogReg (unweighted)",
+      "Best Params": "{'C': 5.0}",
+      "Time (s)": 61.84,
+      "Accuracy": 0.6614,
+      "Macro-F1": 0.4542,
+      "Weighted-F1": 0.6409,
+      "Ordinal MAE": 0.4205,
+      "Rec_1": 0.1626,
+      "Rec_2": 0.279,
+      "Rec_3": 0.4728,
+      "Rec_4": 0.3601,
+      "Rec_5": 0.9016
+    },
+    {
+      "Model": "LogReg (balanced)",
+      "Best Params": "{'C': 2.0}",
+      "Time (s)": 59.4,
+      "Accuracy": 0.6455,
+      "Macro-F1": 0.496,
+      "Weighted-F1": 0.6508,
+      "Ordinal MAE": 0.4305,
+      "Rec_1": 0.3984,
+      "Rec_2": 0.3648,
+      "Rec_3": 0.4846,
+      "Rec_4": 0.4606,
+      "Rec_5": 0.8049
+    },
+    {
+      "Model": "LinearSVM (unweighted)",
+      "Best Params": "{'C': 2.0}",
+      "Time (s)": 42.71,
+      "Accuracy": 0.639,
+      "Macro-F1": 0.4486,
+      "Weighted-F1": 0.624,
+      "Ordinal MAE": 0.4538,
+      "Rec_1": 0.2439,
+      "Rec_2": 0.2833,
+      "Rec_3": 0.409,
+      "Rec_4": 0.3546,
+      "Rec_5": 0.8719
+    },
+    {
+      "Model": "LinearSVM (balanced)",
+      "Best Params": "{'C': 0.1}",
+      "Time (s)": 49.73,
+      "Accuracy": 0.667,
+      "Macro-F1": 0.4914,
+      "Weighted-F1": 0.6526,
+      "Ordinal MAE": 0.4122,
+      "Rec_1": 0.4309,
+      "Rec_2": 0.3562,
+      "Rec_3": 0.4823,
+      "Rec_4": 0.3179,
+      "Rec_5": 0.899
+    },
+    {
+      "Model": "LightGBM (unweighted)",
+      "Best Params": "{'n_estimators': 200, 'learning_rate': 0.1, 'num_leaves': 31}",
+      "Time (s)": 642.71,
+      "Accuracy": 0.6475,
+      "Macro-F1": 0.4271,
+      "Weighted-F1": 0.6212,
+      "Ordinal MAE": 0.4508,
+      "Rec_1": 0.1626,
+      "Rec_2": 0.2189,
+      "Rec_3": 0.4043,
+      "Rec_4": 0.3356,
+      "Rec_5": 0.9091
+    },
+    {
+      "Model": "LightGBM (balanced)",
+      "Best Params": "{'n_estimators': 200, 'learning_rate': 0.1, 'num_leaves': 31}",
+      "Time (s)": 551.85,
+      "Accuracy": 0.6375,
+      "Macro-F1": 0.4558,
+      "Weighted-F1": 0.6348,
+      "Ordinal MAE": 0.4426,
+      "Rec_1": 0.2358,
+      "Rec_2": 0.2704,
+      "Rec_3": 0.4539,
+      "Rec_4": 0.4375,
+      "Rec_5": 0.8288
+    }
+  ],
+  "test_results": [
+    {
+      "Model": "LogReg (unweighted)",
+      "Best Params": "{'C': 5.0}",
+      "Accuracy": 0.6512,
+      "Macro-F1": 0.4515,
+      "Weighted-F1": 0.633,
+      "Ordinal MAE": 0.4339,
+      "Rec_1": 0.2358,
+      "Rec_2": 0.2328,
+      "Rec_3": 0.3821,
+      "Rec_4": 0.3921,
+      "Rec_5": 0.8921
+    },
+    {
+      "Model": "LogReg (balanced)",
+      "Best Params": "{'C': 2.0}",
+      "Accuracy": 0.6406,
+      "Macro-F1": 0.492,
+      "Weighted-F1": 0.6487,
+      "Ordinal MAE": 0.4404,
+      "Rec_1": 0.4472,
+      "Rec_2": 0.3491,
+      "Rec_3": 0.4458,
+      "Rec_4": 0.4817,
+      "Rec_5": 0.7953
+    },
+    {
+      "Model": "LinearSVM (unweighted)",
+      "Best Params": "{'C': 2.0}",
+      "Accuracy": 0.6332,
+      "Macro-F1": 0.4297,
+      "Weighted-F1": 0.6162,
+      "Ordinal MAE": 0.4686,
+      "Rec_1": 0.2439,
+      "Rec_2": 0.2284,
+      "Rec_3": 0.3514,
+      "Rec_4": 0.3664,
+      "Rec_5": 0.8767
+    },
+    {
+      "Model": "LinearSVM (balanced)",
+      "Best Params": "{'C': 0.1}",
+      "Accuracy": 0.6571,
+      "Macro-F1": 0.4855,
+      "Weighted-F1": 0.647,
+      "Ordinal MAE": 0.4292,
+      "Rec_1": 0.4715,
+      "Rec_2": 0.3362,
+      "Rec_3": 0.434,
+      "Rec_4": 0.346,
+      "Rec_5": 0.8809
+    },
+    {
+      "Model": "LightGBM (unweighted)",
+      "Best Params": "{'n_estimators': 200, 'learning_rate': 0.1, 'num_leaves': 31}",
+      "Accuracy": 0.6444,
+      "Macro-F1": 0.4346,
+      "Weighted-F1": 0.62,
+      "Ordinal MAE": 0.4536,
+      "Rec_1": 0.2033,
+      "Rec_2": 0.2155,
+      "Rec_3": 0.3656,
+      "Rec_4": 0.3528,
+      "Rec_5": 0.9032
+    },
+    {
+      "Model": "LightGBM (balanced)",
+      "Best Params": "{'n_estimators': 200, 'learning_rate': 0.1, 'num_leaves': 31}",
+      "Accuracy": 0.627,
+      "Macro-F1": 0.4663,
+      "Weighted-F1": 0.6279,
+      "Ordinal MAE": 0.4501,
+      "Rec_1": 0.3252,
+      "Rec_2": 0.2629,
+      "Rec_3": 0.4175,
+      "Rec_4": 0.441,
+      "Rec_5": 0.8118
+    }
+  ],
+  "best_model": "LogReg (balanced)",
+  "ablation": [
+    {
+      "Feature Set": "Structured only",
+      "Num Features": 32,
+      "Accuracy": 0.2797,
+      "Macro-F1": 0.2021,
+      "Weighted-F1": 0.3204,
+      "Ordinal MAE": 1.4734,
+      "Rec_1": 0.1951,
+      "Rec_2": 0.1509,
+      "Rec_3": 0.1722,
+      "Rec_4": 0.2809,
+      "Rec_5": 0.3248
+    },
+    {
+      "Feature Set": "Text only",
+      "Num Features": 20000,
+      "Accuracy": 0.6397,
+      "Macro-F1": 0.4916,
+      "Weighted-F1": 0.6478,
+      "Ordinal MAE": 0.4413,
+      "Rec_1": 0.4228,
+      "Rec_2": 0.3448,
+      "Rec_3": 0.467,
+      "Rec_4": 0.4763,
+      "Rec_5": 0.7932
+    },
+    {
+      "Feature Set": "Combined (Structured + Text)",
+      "Num Features": 20032,
+      "Accuracy": 0.6406,
+      "Macro-F1": 0.492,
+      "Weighted-F1": 0.6487,
+      "Ordinal MAE": 0.4404,
+      "Rec_1": 0.4472,
+      "Rec_2": 0.3491,
+      "Rec_3": 0.4458,
+      "Rec_4": 0.4817,
+      "Rec_5": 0.7953
+    }
+  ],
+  "reframe_3class": {
+    "Setting": "3-Class (Neg/Neu/Pos)",
+    "Model": "LogReg (balanced)",
+    "Accuracy": 0.8198,
+    "Macro-F1": 0.6463,
+    "Weighted-F1": 0.8304,
+    "Rec_Neg (1-2)": 0.5831,
+    "Rec_Neu (3)": 0.5212,
+    "Rec_Pos (4-5)": 0.9003
+  },
+  "error_analysis": {
+    "total_errors": 1221,
+    "off_by_1_pct": 81.9,
+    "top_confused_pairs": [
+      {
+        "true": 5,
+        "pred": 4,
+        "count": 317
+      },
+      {
+        "true": 4,
+        "pred": 5,
+        "count": 222
+      },
+      {
+        "true": 4,
+        "pred": 3,
+        "count": 117
+      },
+      {
+        "true": 3,
+        "pred": 4,
+        "count": 94
+      },
+      {
+        "true": 2,
+        "pred": 3,
+        "count": 93
+      },
+      {
+        "true": 3,
+        "pred": 2,
+        "count": 87
+      }
+    ],
+    "sample_errors": [
+      {
+        "Case": "Adjacent 4 vs 5",
+        "True": 4,
+        "Pred": 5,
+        "Department": "Dresses",
+        "Text": "I'm over 50 and over 150 lbs and love this dress! The large is perfect for me and is just my style - not too baggy but just shapely enough to where to the office with or without leggings, as the fall approaches. i bought the blue; the color is rich and saturated. the material is "
+      },
+      {
+        "Case": "Rating 3 vs 4/2",
+        "True": 3,
+        "Pred": 2,
+        "Department": "Tops",
+        "Text": "I wanted to love this shirt. I order this shirt because it looked like a shirt you could dress up or down. when i got it the shirt was really wrinkled. therefore, i knew it would have to ironed a lot. it was quite boxy and was shorter in the front then in the back. i didn't reali"
+      },
+      {
+        "Case": "Larger error (|diff| >= 2)",
+        "True": 2,
+        "Pred": 4,
+        "Department": "Tops",
+        "Text": "Too sheer If you are over 25, this top probably is not for you. it is absolutely see-thru. great style and beautiful light fabric, but you can see right thru it."
+      }
+    ]
+  }
+}

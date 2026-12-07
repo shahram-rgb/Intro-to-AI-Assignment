@@ -1,0 +1,4 @@
+Feature Set,Num Features,Accuracy,Macro-F1,Weighted-F1,Ordinal MAE,Rec_1,Rec_2,Rec_3,Rec_4,Rec_5
+Structured only,32,0.2797,0.2021,0.3204,1.4734,0.1951,0.1509,0.1722,0.2809,0.3248
+Text only,20000,0.6397,0.4916,0.6478,0.4413,0.4228,0.3448,0.467,0.4763,0.7932
+Combined (Structured + Text),20032,0.6406,0.492,0.6487,0.4404,0.4472,0.3491,0.4458,0.4817,0.7953
